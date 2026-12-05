@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173B8F">
+<title>SEHRIYO • Психологический навигатор подростка</title>
+<style>
+:root{
+ --blue:#173B8F;--blue2:#2458C7;--red:#D9272E;--red2:#F04A50;
+ --white:#fff;--ink:#13213A;--muted:#68758A;--bg:#F4F7FC;--line:#E3E9F3;
+ --shadow:0 18px 45px rgba(23,59,143,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+button{font:inherit}
+.page{max-width:980px;margin:auto;padding:18px 18px 55px}
+.brandbar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.08em;color:var(--blue)}
+.logoMark{width:38px;height:38px;border-radius:12px;background:var(--blue);position:relative;box-shadow:0 6px 15px rgba(23,59,143,.2)}
+.logoMark:before{content:"";position:absolute;width:18px;height:18px;background:var(--red);border-radius:50%;top:10px;left:10px}
+.logoText small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted);font-weight:700}
+.hero{position:relative;overflow:hidden;border-radius:32px;padding:34px 28px 30px;color:white;background:
+ radial-gradient(circle at 90% 10%,rgba(255,255,255,.2),transparent 25%),
+ linear-gradient(135deg,var(--blue),#2458C7 65%,var(--red));box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:30px solid rgba(255,255,255,.08);border-radius:50%;right:-70px;bottom:-90px}
+.eyebrow{display:inline-flex;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);padding:7px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.1em}
+.hero h1{font-size:clamp(34px,7vw,60px);line-height:.98;margin:18px 0 13px;max-width:700px}
+.hero p{font-size:17px;line-height:1.55;max-width:680px;margin:0;opacity:.94}
+.hero .hint{margin-top:22px;font-size:13px;font-weight:700}
+.sectionHead{margin:28px 0 14px}.sectionHead h2{margin:0;font-size:25px}.sectionHead p{margin:6px 0;color:var(--muted)}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.route{position:relative;overflow:hidden;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:21px;cursor:pointer;box-shadow:0 8px 25px rgba(19,33,58,.06);transition:.22s}
+.route:hover{transform:translateY(-4px);box-shadow:0 18px 35px rgba(23,59,143,.14)}
+.route:after{content:"";position:absolute;right:-28px;top:-28px;width:90px;height:90px;border-radius:50%;background:var(--route,#EAF0FF)}
+.routeNum{font-size:12px;font-weight:900;color:var(--red);letter-spacing:.08em}.routeIcon{font-size:31px;margin:7px 0}
+.route h3{margin:0 0 6px;font-size:19px}.route p{margin:0;color:var(--muted);line-height:1.45}
+.routeGo{display:inline-block;margin-top:16px;color:var(--blue);font-weight:850;font-size:14px}
+.safety{margin-top:18px;background:white;border:1px solid #F1D1D3;border-left:5px solid var(--red);border-radius:20px;padding:19px 20px}
+.safety h3{margin:0 0 7px}.safety p{margin:0;color:#596579;line-height:1.5}
+.hidden{display:none!important}
+.navTop{position:sticky;top:0;z-index:5;background:rgba(244,247,252,.92);backdrop-filter:blur(10px);padding:10px 0 12px}
+.back{border:0;background:white;color:var(--blue);font-weight:800;border-radius:13px;padding:10px 13px;cursor:pointer;box-shadow:0 5px 15px rgba(19,33,58,.06)}
+.routeHero{margin:10px 0 18px;border-radius:25px;color:white;padding:23px;background:linear-gradient(135deg,var(--blue),var(--blue2))}
+.routeHero .big{font-size:36px}.routeHero h2{margin:6px 0 3px;font-size:27px}.routeHero p{margin:0;opacity:.9}
+.progressWrap{margin:15px 0 18px}.progressText{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:7px}
+.progress{height:8px;background:#E4EAF4;border-radius:99px;overflow:hidden}.progress>div{height:100%;width:100%;background:linear-gradient(90deg,var(--blue),var(--red))}
+.cards{display:grid;gap:13px}
+.card{background:white;border:1px solid var(--line);border-radius:21px;box-shadow:0 7px 23px rgba(19,33,58,.055);overflow:hidden;animation:rise .35s both}
+.cardBtn{width:100%;border:0;background:transparent;text-align:left;padding:21px;cursor:pointer;color:var(--ink)}
+.cardNo{font-size:11px;font-weight:900;color:var(--red);letter-spacing:.1em;margin-bottom:8px}
+.question{font-size:18px;font-weight:850;line-height:1.35;padding-right:25px}
+.openHint{margin-top:11px;color:var(--blue2);font-size:12px;font-weight:800}
+.answer{padding:0 21px 21px;color:#445168;line-height:1.6;font-size:15px}
+.answerInner{background:#F2F5FF;border-radius:16px;padding:15px;border-left:3px solid var(--blue2)}
+.helpFinal{margin-top:25px;border-radius:27px;padding:26px;color:white;background:linear-gradient(135deg,#173B8F,#2458C7)}
+.helpFinal h2{margin:0 0 8px}.helpFinal p{line-height:1.55;margin:7px 0;opacity:.94}
+.helpBtn{display:inline-block;margin-top:10px;background:white;color:var(--blue);border:0;border-radius:13px;padding:12px 16px;font-weight:900;text-decoration:none}
+.footer{text-align:center;color:#8792A4;font-size:12px;margin-top:30px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.page{padding:12px 12px 45px}.hero{padding:27px 21px;border-radius:25px}.hero h1{font-size:40px}.route{padding:18px}.cardBtn{padding:18px}.answer{padding:0 18px 18px}.brandbar{margin-bottom:12px}}
+
+.doNow{margin-top:14px;padding:14px;border-radius:14px;background:#f5f8ff;border-left:4px solid #e31d3b}
+.doNow strong{display:block;color:#17468f;font-size:12px;letter-spacing:.04em;margin-bottom:6px}
+.doNow p{margin:0 0 11px;line-height:1.55}
+.doneAction{border:0;border-radius:10px;padding:9px 12px;background:#17468f;color:#fff;font-weight:700;cursor:pointer}
+.doneAction.done{background:#238b5d}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="brandbar">
+  <div class="logo"><div class="logoMark"></div><div class="logoText">SEHRIYO<small>EDUCATION • PSYCHOLOGY</small></div></div>
+  <div style="font-size:12px;font-weight:800;color:#68758A">11 КЛАСС • 2026</div>
+</div>
+
+<section id="home">
+<div class="hero">
+ <div class="eyebrow">DIGITAL SCHOOL PROJECT</div>
+ <h1>Психологический<br>навигатор подростка</h1>
+ <p>Не знаешь, что с тобой происходит? Выбери маршрут, который ближе к твоему состоянию, и найди один небольшой шаг, который можно сделать прямо сейчас.</p>
+ <div class="hint">5 маршрутов • 50 карточек • без диагностики</div>
+</div>
+<div class="sectionHead"><h2>Что со мной сейчас?</h2><p>Выбери наиболее подходящий маршрут.</p></div>
+<div class="routes" id="routes"></div>
+<div class="safety">
+ <h3>🆘 Важно</h3>
+ <p>Навигатор не ставит диагнозов. Если состояние долго мешает жить, учиться, спать или общаться — поговори с доверенным взрослым или психологом. При непосредственной опасности обратись за экстренной помощью.</p>
+</div>
+</section>
+
+<section id="route" class="hidden">
+<div class="navTop"><button class="back" onclick="goHome()">← Все маршруты</button></div>
+<div class="routeHero"><div class="big" id="routeIcon"></div><h2 id="routeTitle"></h2><p id="routeSubtitle"></p></div>
+<div class="progressWrap"><div class="progressText"><span>Твой маршрут</span><span>10 карточек</span></div><div class="progress"><div></div></div></div>
+<div class="cards" id="cards"></div>
+<div class="helpFinal">
+ <h2>Нужна помощь?</h2>
+ <p>Иногда одного упражнения недостаточно. Попросить поддержки — нормальный и взрослый шаг.</p>
+ <p><b>Обратись к школьному психологу, родителю или другому взрослому, которому доверяешь.</b></p>
+ <a class="helpBtn" href="javascript:goHome()">Вернуться к навигатору</a>
+</div>
+</section>
+
+<div class="footer">Психологический навигатор подростка • SEHRIYO</div>
+</div>
+
+<script>
+const routes=[{"id": "01", "title": "ПОНЯТЬ СЕБЯ", "icon": "🧠", "subtitle": "Эмоциональная осознанность"}, {"id": "02", "title": "Я ПЕРЕГРУЖЕН", "icon": "⚡", "subtitle": "Стресс, тревога, мотивация и восстановление"}, {"id": "03", "title": "Я НЕ СПРАВЛЯЮСЬ С ЭМОЦИЯМИ", "icon": "🔥", "subtitle": "Саморегуляция, злость и грусть"}, {"id": "04", "title": "У МЕНЯ ПРОБЛЕМЫ С ЛЮДЬМИ", "icon": "👥", "subtitle": "Отношения, границы, конфликты и давление"}, {"id": "05", "title": "Я И МОЁ БУДУЩЕЕ", "icon": "🚀", "subtitle": "Самооценка, выбор и будущее"}];
+const allCards=[{"id": "1-1", "q": "Что я сейчас чувствую?", "a": "Назови одну эмоцию и оцени её интенсивность от 0 до 10."}, {"id": "1-2", "q": "Почему я могу не понимать свои эмоции?", "a": "Иногда эмоций слишком много одновременно. Начни с вопроса: «Что я чувствую сильнее всего прямо сейчас?»"}, {"id": "1-3", "q": "Как понять: я устал или мне действительно ничего не хочется?", "a": "Проверь сон, энергию, концентрацию и интерес к привычным занятиям."}, {"id": "1-4", "q": "Почему я раздражаюсь по мелочам?", "a": "Раздражение может быть сигналом накопившейся усталости, стресса или невысказанных переживаний."}, {"id": "1-5", "q": "Можно ли одновременно злиться и любить человека?", "a": "Да. Противоречивые эмоции нормальны. Чувствовать злость — не значит перестать любить."}, {"id": "1-6", "q": "Что делать, если хочется плакать?", "a": "Если безопасно, не запрещай себе плакать. Дай эмоциям выйти и позаботься о восстановлении."}, {"id": "1-7", "q": "Почему настроение может резко меняться?", "a": "На настроение влияют сон, стресс, отношения, нагрузка, физическое состояние и события дня."}, {"id": "1-8", "q": "Что делать, если я не могу объяснить, что чувствую?", "a": "Заверши фразу: «Мне сейчас хочется…» или «Больше всего меня беспокоит…»."}, {"id": "1-9", "q": "Как отличить факт от своей интерпретации?", "a": "Спроси себя: «Что я точно знаю?» и «Что я предполагаю?»"}, {"id": "1-10", "q": "Когда стоит поговорить со специалистом?", "a": "Если состояние долго мешает учёбе, сну, отношениям или обычной жизни — стоит обратиться за помощью."}, {"id": "2-1", "q": "Что делать, если я тревожусь?", "a": "Оцени тревогу от 0 до 10. Замедли дыхание и спроси: «Что из этого сейчас зависит от меня?»"}, {"id": "2-2", "q": "Как остановить тревожные мысли?", "a": "Спроси: «Это факт или моё предположение?» Затем найди другое возможное объяснение."}, {"id": "2-3", "q": "Что делать перед экзаменом?", "a": "Не думай сразу обо всём экзамене. Определи один ближайший шаг: повторить тему, решить задачу или составить план."}, {"id": "2-4", "q": "Что делать, если я боюсь ошибиться?", "a": "Ошибка показывает, что можно улучшить. Ошибка не равна «я плохой»."}, {"id": "2-5", "q": "Как быстро вернуться в настоящий момент?", "a": "Назови 5 предметов, которые видишь, 4 звука, которые слышишь, и 3 ощущения тела."}, {"id": "2-6", "q": "Что делать, если я постоянно откладываю дела?", "a": "Не ставь цель «сделать всё». Скажи: «Я занимаюсь этим только 5 минут»."}, {"id": "2-7", "q": "Как понять, что у меня перегруз?", "a": "Признаки могут быть: усталость, раздражительность, снижение концентрации и ощущение «ничего не успеваю»."}, {"id": "2-8", "q": "Почему отдых — это не лень?", "a": "Мозгу нужны паузы для восстановления внимания, энергии и способности принимать решения."}, {"id": "2-9", "q": "Что делать, если я потерял мотивацию?", "a": "Не жди, пока появится желание. Начни с маленького действия."}, {"id": "2-10", "q": "Когда стресс становится сигналом обратиться за помощью?", "a": "Если состояние долго сохраняется и серьёзно мешает учёбе, сну, отношениям или повседневной жизни."}, {"id": "3-1", "q": "Можно ли злиться?", "a": "Да. Злость — нормальная эмоция. Важно не превращать её в унижение, угрозы или причинение вреда."}, {"id": "3-2", "q": "Что делать, когда я очень зол?", "a": "Сделай паузу, отойди от конфликта и сначала успокой тело, а потом продолжай разговор."}, {"id": "3-3", "q": "Почему я могу резко реагировать?", "a": "Сильная реакция может быть связана с накопившимся стрессом, усталостью или ощущением угрозы."}, {"id": "3-4", "q": "Как сказать о своей злости?", "a": "Используй «я-сообщение»: «Я злюсь, когда… Мне важно… Я хочу…»."}, {"id": "3-5", "q": "Что делать, если меня провоцируют?", "a": "Ты не обязан отвечать сразу. Пауза помогает выбрать реакцию вместо автоматического ответа."}, {"id": "3-6", "q": "Можно ли уйти из конфликта?", "a": "Да. Можно сказать: «Я сейчас слишком зол. Давай поговорим позже»."}, {"id": "3-7", "q": "Как понять, что злость накопилась?", "a": "Появляются раздражительность, напряжение, резкие ответы и ощущение, что тебя легко вывести из себя."}, {"id": "3-8", "q": "Что делать после сильной ссоры?", "a": "Успокойся, оцени свою часть ответственности и, если нужно, извинись и обсуди ситуацию."}, {"id": "3-9", "q": "Чем злость отличается от агрессии?", "a": "Злость — эмоция. Агрессия — действие, которое может причинять вред человеку или его границам."}, {"id": "3-10", "q": "Что делать, если хочется всё разрушить?", "a": "Отойди от людей и опасных предметов, обратись к взрослому и дождись снижения интенсивности эмоции."}, {"id": "4-1", "q": "Что такое личные границы?", "a": "Это понимание: «Что для меня приемлемо, а что нет»."}, {"id": "4-2", "q": "Можно ли сказать другу «нет»?", "a": "Да. Отказ не делает тебя плохим другом."}, {"id": "4-3", "q": "Как сказать «нет»?", "a": "Коротко и спокойно: «Нет, я не хочу». Не обязательно долго оправдываться."}, {"id": "4-4", "q": "Что делать, если друзья заставляют меня делать то, чего я не хочу?", "a": "Скажи о своём решении и выйди из ситуации, если давление продолжается."}, {"id": "4-5", "q": "Как понять, что дружба стала нездоровой?", "a": "Тревожные признаки — постоянные унижения, манипуляции, угрозы, контроль и нарушение твоих границ."}, {"id": "4-6", "q": "Что делать, если меня исключили из компании?", "a": "Это больно, но не означает, что с тобой что-то не так. Ищи контакт с людьми, рядом с которыми можно быть собой."}, {"id": "4-7", "q": "Что делать при конфликте с родителями?", "a": "Попробуй сказать: «Я хочу объяснить, что я чувствую, а не спорить»."}, {"id": "4-8", "q": "Как реагировать на критику?", "a": "Спроси: «Что конкретно я могу изменить?» Критику действия можно использовать для развития."}, {"id": "4-9", "q": "Что делать, если меня высмеивают?", "a": "Не поддерживай унижение смехом над собой. При повторении ситуации обратись к взрослому."}, {"id": "4-10", "q": "Как поддержать друга, которому плохо?", "a": "Выслушай без насмешек, спроси, чем помочь. Если ситуация серьёзная — подключи взрослого."}, {"id": "5-1", "q": "Что делать, если я не уверен в себе?", "a": "Не жди ощущения полной уверенности. Начни действовать маленькими шагами."}, {"id": "5-2", "q": "Как перестать сравнивать себя с другими?", "a": "Сравнивай себя с собой: «Что я умею сегодня, чего не умел раньше?»"}, {"id": "5-3", "q": "Что делать, если кажется, что все успешнее меня?", "a": "Соцсети показывают чужие результаты, но редко показывают путь, ошибки и трудности."}, {"id": "5-4", "q": "Что делать, если я боюсь будущего?", "a": "Не нужно решать всю жизнь сегодня. Определи один шаг, который можешь сделать сейчас."}, {"id": "5-5", "q": "Как понять, чего я хочу?", "a": "Спроси себя: что мне интересно, что получается, что важно и какую жизнь я хочу построить."}, {"id": "5-6", "q": "Что делать, если родители хотят одного, а я другого?", "a": "Обсуди не то, кто прав, а какой вариант будущего подходит тебе и почему."}, {"id": "5-7", "q": "Как пережить неудачу?", "a": "Раздели: «Я потерпел неудачу» и «Я неудачник». Это не одно и то же."}, {"id": "5-8", "q": "Что делать, если я боюсь сделать неправильный выбор?", "a": "Собери информацию, оцени последствия и выбери лучший вариант из доступных."}, {"id": "5-9", "q": "Что делать, если я чувствую себя не таким, как все?", "a": "Отличаться нормально. Ищи среду, где можно оставаться собой."}, {"id": "5-10", "q": "К кому обратиться, если мне действительно плохо?", "a": "Обратись к родителю, доверенному взрослому, школьному психологу или специалисту. Не обязательно справляться одному."}];
+const actions={"1-1": "Остановись на 30 секунд. Назови эмоцию одним словом и оцени её силу от 0 до 10.", "1-2": "Закончи фразу: «Сильнее всего сейчас я чувствую…». Выбери только одно чувство.", "1-3": "Оцени по 0–10 сон, энергию, концентрацию и желание делать привычные дела.", "1-4": "Спроси себя: «Что я терплю или о чём молчу уже давно?» Запиши один ответ.", "1-5": "Назови две эмоции, которые испытываешь одновременно. Разреши себе чувствовать обе.", "1-6": "Если ты в безопасном месте — не запрещай себе плакать. После этого выпей воды и сделай несколько спокойных выдохов.", "1-7": "Вспомни последние 24 часа и найди один фактор, который мог повлиять на настроение.", "1-8": "Закончи две фразы: «Мне сейчас хочется…» и «Мне сейчас особенно нужно…».", "1-9": "Раздели заметку на две части: «Я точно знаю» и «Я предполагаю».", "1-10": "Выбери одного взрослого, которому доверяешь, и реши, когда скажешь: «Мне сейчас непросто, мне нужна поддержка».", "2-1": "Оцени тревогу 0–10. Сделай 5 медленных выдохов, затем спроси: «Что зависит от меня прямо сейчас?»", "2-2": "Возьми одну тревожную мысль и найди два других возможных объяснения.", "2-3": "Поставь таймер на 10 минут и начни с одного маленького задания.", "2-4": "Назови ошибку, которой боишься, и допиши: «Если это произойдёт, я смогу…».", "2-5": "Назови 5 вещей, которые видишь, 4 звука, которые слышишь, и 3 телесных ощущения.", "2-6": "Уменьши одно дело до действия на 5 минут. Просто начни, не требуя закончить всё.", "2-7": "Запиши все задачи и отметь одну обязательную, одну желательную и одну, которую можно отложить.", "2-8": "Сделай 10 минут без учёбы и соцсетей: вода, тишина, прогулка или закрытые глаза.", "2-9": "Выбери самое маленькое действие по важному делу и сделай его прямо сейчас 5 минут.", "2-10": "Подготовь фразу для взрослого: «Я давно чувствую, что не справляюсь, и хочу обсудить это».", "3-1": "Назови, на что именно ты злишься. Не обвиняй человека — назови событие или действие.", "3-2": "Отойди от конфликта на 10 минут. Сделай несколько медленных выдохов и не отправляй сообщения сгоряча.", "3-3": "Спроси себя: «Что было до моей реакции?» Найди событие, которое стало последней каплей.", "3-4": "Составь фразу: «Я злюсь, когда… Мне важно… Я хочу…».", "3-5": "Скажи: «Я не хочу сейчас продолжать этот разговор» и отойди, если ситуация накаляется.", "3-6": "Скажи: «Мне нужно успокоиться. Я вернусь к разговору позже». И действительно вернись к нему.", "3-7": "Проверь тело: расслабь челюсть, плечи и кулаки. Сделай 5 медленных выдохов.", "3-8": "Ответь: «Что сделал я? Что сделал другой? Что я могу сделать лучше сейчас?»", "3-9": "Выбери безопасный способ выпустить напряжение: прогулка, движение, дыхание, разговор или запись мыслей.", "3-10": "Отойди от людей и опасных предметов. Позови взрослого, которому доверяешь, и не оставайся один.", "4-1": "Назови одну ситуацию, где тебе было неприятно, и сформулируй, какая граница была нарушена.", "4-2": "Потренируйся вслух: «Нет, я не хочу». Тебе не нужно долго оправдываться.", "4-3": "Скажи: «Нет, мне это не подходит» или «Я не буду этого делать».", "4-4": "Скажи о своём решении один раз. Если давление продолжается — выйди из ситуации и обратись к взрослому.", "4-5": "Спроси себя: рядом с этим человеком ты чаще спокоен или виноват, испуган и обязан?", "4-6": "Напиши одному безопасному человеку: «Привет, как ты?» Начни с одного контакта.", "4-7": "Замени обвинение на: «Я хочу объяснить, что я чувствую, а не спорить».", "4-8": "Спроси: «Что именно я могу изменить?» Отдели полезную информацию от оскорбления.", "4-9": "Не поддерживай унижение смехом над собой. Если повторяется — расскажи взрослому.", "4-10": "Спроси: «Хочешь, я просто послушаю или помогу найти решение?» При риске вреда подключи взрослого.", "5-1": "Выбери одно маленькое действие, которое обычно откладываешь, и сделай его сегодня.", "5-2": "Запиши 3 вещи, которые ты умеешь сегодня лучше, чем год назад.", "5-3": "На 30 минут убери соцсети. Спроси: «Что я могу улучшить в своей жизни на 1% сегодня?»", "5-4": "Запиши один шаг на ближайшие 24 часа, который приблизит тебя к желаемому будущему.", "5-5": "Ответь: «Что мне интересно? Что у меня получается? Что для меня важно?»", "5-6": "Запиши 3 причины, почему твой вариант важен тебе, и 3 опасения родителей. Потом обсуди их спокойно.", "5-7": "Замени «Я неудачник» на «У меня не получилось в этот раз». Назови один урок.", "5-8": "Запиши 2–3 варианта и для каждого: плюс, риск и способ снизить риск.", "5-9": "Назови одну свою особенность, которую считал минусом, и найди в ней сильную сторону.", "5-10": "Выбери взрослого, которому доверяешь, и сделай первый контакт сегодня."};
+const homeEl=document.getElementById('home'),routeEl=document.getElementById('route'),list=document.getElementById('routes');
+routes.forEach((r,i)=>{
+ const b=document.createElement('button');b.className='route';
+ b.style.setProperty('--route',['#EAF0FF','#EAF6FF','#FFF0F0','#EEF8F3','#FFF7E8'][i]);
+ b.innerHTML='<div class="routeNum">МАРШРУТ 0'+(i+1)+'</div><div class="routeIcon">'+r.icon+'</div><h3>'+r.title+'</h3><p>'+r.subtitle+'</p><div class="routeGo">Открыть 10 карточек →</div>';
+ b.onclick=()=>openRoute(r.id);list.appendChild(b);
+});
+function openRoute(id){
+ const r=routes.find(x=>x.id===id);
+ homeEl.classList.add('hidden');routeEl.classList.remove('hidden');
+ document.getElementById('routeIcon').textContent=r.icon;
+ document.getElementById('routeTitle').textContent=r.title;
+ document.getElementById('routeSubtitle').textContent=r.subtitle;
+ const box=document.getElementById('cards');box.innerHTML='';
+ allCards.filter(x=>x.id.startsWith(String(Number(id))+'-')).forEach((c,i)=>{
+  const el=document.createElement('div');el.className='card';el.style.animationDelay=(i*.035)+'s';
+  el.innerHTML='<button class="cardBtn" onclick="toggleCard(this)"><div class="cardNo">КАРТОЧКА '+String(i+1).padStart(2,'0')+'</div><div class="question">'+c.q+'</div><div class="openHint">Нажми, чтобы открыть ↓</div></button><div class="answer hidden"><div class="answerInner"><div>'+c.a+'</div><div class="doNow"><strong>✦ СДЕЛАЙ ПРЯМО СЕЙЧАС</strong><p>'+actions[c.id]+'</p><button class="doneAction" onclick="markAction(this,event)">✓ Я сделал(а) этот шаг</button></div></div></div>';
+  box.appendChild(el);
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleCard(btn){const card=btn.parentElement;const ans=card.querySelector('.answer');ans.classList.toggle('hidden');btn.querySelector('.openHint').textContent=ans.classList.contains('hidden')?'Нажми, чтобы открыть ↓':'Нажми, чтобы скрыть ↑';}
+function markAction(btn,e){e.stopPropagation();btn.classList.add('done');btn.textContent='✓ Шаг выполнен';btn.disabled=true;}
+function goHome(){routeEl.classList.add('hidden');homeEl.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body></html>
